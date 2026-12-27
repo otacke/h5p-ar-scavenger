@@ -40,8 +40,8 @@ export default class ARScavengerContentTitlebar {
     this.buttons.switchView = new ARScavengerButton(
       {
         a11y: {
-          inactive: this.params.a11y.buttonSwitchViewAction,
-          active: this.params.a11y.buttonSwitchViewCamera,
+          active: this.params.a11y.buttonSwitchViewAction,
+          inactive: this.params.a11y.buttonSwitchViewCamera,
           disabled: this.params.a11y.buttonSwitchViewDisabled,
         },
         classes: [

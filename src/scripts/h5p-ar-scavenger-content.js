@@ -308,6 +308,27 @@ export default class ARScavengerContent {
   }
 
   /**
+   * Get results of all exercises that can yield points.
+   * @returns {object[]} Results with title, score and maxScore in order of markers.
+   */
+  getExerciseResults() {
+    return this.instances.reduce((results, instance, index) => {
+      const maxScore = instance?.getMaxScore?.() ?? 0;
+      if (maxScore <= 0) {
+        return results;
+      }
+
+      const metadata = this.params.markers[index].interaction.interaction.metadata;
+
+      return [...results, {
+        title: metadata?.title || metadata?.contentType || '',
+        score: instance.getScore?.() ?? 0,
+        maxScore: maxScore,
+      }];
+    }, []);
+  }
+
+  /**
    * Show solutions.
    */
   showSolutions() {
@@ -328,7 +349,7 @@ export default class ARScavengerContent {
       }
     }
 
-    this.titlebar.toggleButtonActive('switchView', false);
+    this.titlebar.toggleButtonActive('switchView', true);
     this.titlebar.toggleButtonActive('quit', false);
     this.titlebar.toggleButtonDisabled('quit', true);
 

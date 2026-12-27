@@ -1,0 +1,23 @@
+.h5p-ar-scavenger-screen-start.h5p-theme-cover-page {
+  &.h5p-ar-scavenger-display-none {
+    display: none;
+  }
+
+  .h5p-theme-ar-scavenger::before {
+    content: var(--icon-fontawesome-video);
+    font-family: "H5PFontAwesome4", sans-serif;
+  }
+
+  .h5p-theme-cover-img.h5p-image > img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  // Same breakpoint as used by H5P.Components for centering the texts
+  @media (max-width: 576px) {
+    .h5p-theme-button {
+      margin-inline: auto;
+    }
+  }
+}

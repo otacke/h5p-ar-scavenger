@@ -1,15 +1,15 @@
-@use "@styles/main";
-
 .h5p-ar-scavenger-content-container {
   .h5p-ar-scavenger-panel {
-    max-width: main.$panelWidthMax;
+    max-width: var(--panel-width-max);
     margin-left: auto;
     margin-right: auto;
     display: flex;
   }
 
   .h5p-ar-scavenger-content-message {
-    padding: 1em;
+    color: var(--h5p-theme-text-primary);
+    font-size: var(--h5p-theme-font-size-m);
+    padding: var(--h5p-theme-spacing-s);
     text-align: center;
   }
 }

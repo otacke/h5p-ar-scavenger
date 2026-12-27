@@ -9,7 +9,7 @@
   "license": "MIT",
   "coreApi": {
     "majorVersion": 1,
-    "minorVersion": 27
+    "minorVersion": 28
   },
   "machineName": "H5P.ARScavenger",
   "embedTypes": [
@@ -26,6 +26,16 @@
     }
   ],
   "preloadedDependencies": [
+    {
+      "machineName": "FontAwesome",
+      "majorVersion": 4,
+      "minorVersion": 5
+    },
+    {
+      "machineName": "H5P.Components",
+      "majorVersion": 1,
+      "minorVersion": 0
+    },
     {
       "machineName": "H5P.Question",
       "majorVersion": 1,

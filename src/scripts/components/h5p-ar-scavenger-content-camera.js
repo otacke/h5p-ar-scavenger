@@ -63,8 +63,8 @@ export default class ARScavengerContentCamera {
     this.container.style.removeProperty('max-width');
 
     const style = this.content.currentStyle || window.getComputedStyle(this.content);
-    const contentMarginVertical = parseInt(style.marginTop) + parseInt(style.marginBottom);
-    const contentMarginHorizontal = parseInt(style.marginLeft) + parseInt(style.marginRight);
+    const contentMarginVertical = parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+    const contentMarginHorizontal = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
 
     this.videoRatio = this.videoRatio || this.video ? (this.video.offsetWidth / this.video.offsetHeight) : null;
 
@@ -292,12 +292,20 @@ export default class ARScavengerContentCamera {
       this.addEventListeners();
     }
 
-    // Set iframe height to video stream height
+    // Keep iframe height in sync with video stream height
     this.waitForVideo((video) => {
       this.video = video;
-      this.params.fallbackHeight = parseInt(this.video.style.height);
 
-      this.resize();
+      // Video has no size while the title screen is shown, and AR.js may change the size later
+      this.videoObserver = new this.iframe.contentWindow.ResizeObserver(() => {
+        if (!this.video.offsetWidth || !this.video.offsetHeight) {
+          return;
+        }
+
+        this.params.fallbackHeight = this.video.offsetHeight;
+        this.resize();
+      });
+      this.videoObserver.observe(this.video);
     });
   }
 
@@ -316,7 +324,7 @@ export default class ARScavengerContentCamera {
     }
 
     const video = this.iframeDocument.querySelector('#arjs-video');
-    if (video && parseInt(video.style.height) > 0) {
+    if (video) {
       callback(video);
     }
     else {

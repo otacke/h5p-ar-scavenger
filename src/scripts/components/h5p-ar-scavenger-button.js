@@ -69,6 +69,9 @@ export default class ARScavengerButton {
       this.enable();
     }
 
+    // Uses aria-label as text and updates when it changes
+    H5P.Tooltip(this.button, { position: 'bottom' });
+
     this.button.addEventListener('click', (event) => {
       if (this.disabled) {
         return;
@@ -132,7 +135,6 @@ export default class ARScavengerButton {
   disable() {
     this.button.classList.add('h5p-ar-scavenger-button-disabled');
     this.button.setAttribute('aria-label', this.params.a11y.disabled);
-    this.button.setAttribute('title', this.params.a11y.disabled);
 
     this.disabled = true;
   }
@@ -151,7 +153,6 @@ export default class ARScavengerButton {
     }
 
     this.button.setAttribute('aria-label', this.params.a11y.active);
-    this.button.setAttribute('title', this.params.a11y.active);
 
     this.active = true;
   }
@@ -172,7 +173,6 @@ export default class ARScavengerButton {
     }
 
     this.button.setAttribute('aria-label', this.params.a11y.inactive);
-    this.button.setAttribute('title', this.params.a11y.inactive);
   }
 
   /**

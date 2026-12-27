@@ -34,6 +34,18 @@ class Util {
   }
 
   /**
+   * Encode string for safe use as HTML.
+   * @param {string} input Input string.
+   * @returns {string} HTML encoded string.
+   */
+  static htmlEncode(input) {
+    const div = document.createElement('div');
+    div.textContent = input;
+
+    return div.innerHTML;
+  }
+
+  /**
    * Format language tag (RFC 5646). Assuming "language-coutry". No validation.
    * Cmp. https://tools.ietf.org/html/rfc5646
    * @param {string} languageCode Language tag.

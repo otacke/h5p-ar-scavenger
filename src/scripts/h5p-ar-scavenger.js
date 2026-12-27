@@ -21,7 +21,7 @@ export default class ARScavenger extends H5P.Question {
    * @param {object} [extras] Saved state, metadata, etc.
    */
   constructor(params, contentId, extras = {}) {
-    super('ar-scavenger'); // CSS class selector for content's iframe: h5p-ar-scavenger
+    super('ar-scavenger', { theme: true }); // CSS class selector for content's iframe: h5p-ar-scavenger
 
     this.contentId = contentId;
     this.extras = extras;

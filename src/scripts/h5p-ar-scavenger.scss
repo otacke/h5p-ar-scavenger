@@ -1,10 +1,28 @@
-@use "@styles/main";
-
 .h5p-ar-scavenger {
-  min-width: main.$contentWidthMin;
+  /* Sizes */
+  --content-width-min: 240px; /* Tiny resolution */
+  --content-width-max: 1058px; /* Same maxwidth in px as used by Joubel in Interactive Book */
+  --panel-width-max: 1920px; /* FullHD resolution */
+
+  /* Colors */
+  --color-shadow-light: rgba(166, 166, 166, .2);
+
+  /* Fonts */
+  --font-fontawesome: "H5PFontAwesome4", sans-serif;
+  --font-h5ptheme: "h5p-theme", sans-serif;
+
+  /* Icons */
+  --icon-fontawesome-flag-checkered: "\f11e";
+  --icon-fontawesome-list-check: "\f0ae";
+  --icon-fontawesome-video: "\f03d";
+  --icon-h5ptheme-enter-fullscreen: "\e915";
+  --icon-h5ptheme-exit-fullscreen: "\e914";
+
+  min-width: var(--content-width-min);
 
   > .h5p-question-content {
     margin: 0;
+    padding: 0;
   }
 
   &.h5p-fullscreen {

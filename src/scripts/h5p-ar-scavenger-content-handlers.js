@@ -98,21 +98,23 @@ export default class ContentHandlers {
       const score = this.getScore();
       const maxScore = this.getMaxScore();
 
-      const scoreText = H5P.Question
-        .determineOverallFeedback(this.params.endScreen.overallFeedback, score / maxScore)
+      const feedback = H5P.Question
+        .determineOverallFeedback(this.params.endScreen.overallFeedback || [], score / maxScore)
         .replace('@score', score)
         .replace('@total', maxScore);
 
-      this.screenEnd.setScoreText(scoreText);
-      this.screenEnd.setMaxScore(this.getMaxScore());
+      this.screenEnd.setResults({
+        header: this.extras.metadata.title,
+        feedback: feedback,
+        score: score,
+        maxScore: maxScore,
+        exercises: this.getExerciseResults(),
+      });
 
       this.hide();
       this.screenEnd.show();
 
       setTimeout(() => {
-        // Put this here to allow animation to be visible
-        this.screenEnd.setScore(this.getScore());
-
         this.callbacks.onResize();
       }, 0);
     }

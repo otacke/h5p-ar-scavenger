@@ -43,14 +43,17 @@ export default class ContentSetup {
   buildTitleScreen() {
     return new ARScavengerScreenStart(
       {
-        id: 'title',
-        screenImage: this.params.titleScreen.titleScreenImage,
-        screenText: this.params.titleScreen.titleScreenIntroduction,
+        title: this.extras.metadata.title,
+        image: this.params.titleScreen.titleScreenImage,
+        introduction: this.params.titleScreen.titleScreenIntroduction,
         l10n: { 'buttonText': this.params.l10n.start },
       },
       {
         onClose: () => {
           this.handleTitleScreenClosed();
+        },
+        onResize: () => {
+          this.callbacks.onResize();
         },
       },
       this.contentId);
@@ -63,14 +66,16 @@ export default class ContentSetup {
   buildEndScreen() {
     return new ARScavengerScreenEnd(
       {
-        id: 'end',
-        screenImage: this.params.endScreen.endScreenImage,
-        screenText: this.params.endScreen.endScreenOutro,
+        image: this.params.endScreen.endScreenImage,
+        outro: this.params.endScreen.endScreenOutro,
         l10n: { 'buttonText': this.params.l10n.retry },
       },
       {
         onClose: () => {
           this.handleRetry();
+        },
+        onResize: () => {
+          this.callbacks.onResize();
         },
       },
       this.contentId);

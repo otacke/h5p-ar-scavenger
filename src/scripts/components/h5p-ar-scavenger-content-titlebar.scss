@@ -1,62 +1,68 @@
-@use "@styles/main";
-
 .h5p-ar-scavenger-title-bar {
   align-items: center;
-  background-color: main.$color-text-light;
+  background-color: var(--h5p-theme-ui-base);
   background-size: cover;
-  box-shadow: 0.5em 0.5em 2em main.$color-shadow-light;
+  box-shadow: 0.5em 0.5em 2em var(--color-shadow-light);
   display: flex;
   overflow: hidden;
-  padding: .5em;
+  padding: var(--h5p-theme-spacing-xxs);
 
   .h5p-ar-scavenger-title {
-    color: main.$color-text-dark;
+    color: var(--h5p-theme-text-primary);
     flex-grow: 1;
-    font-size: 1.15em;
+    font-size: var(--h5p-theme-font-size-l);
     font-weight: 700;
     margin: 0;
     overflow: hidden;
-    padding: 0 1rem;
-    text-decoration: none solid main.$color-text-dark;
+    padding: 0 var(--h5p-theme-spacing-s);
+    text-decoration: none solid var(--h5p-theme-text-primary);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .h5p-ar-scavenger-button {
     &.h5p-ar-scavenger-button-fullscreen {
-      background-image: main.$icon-button-enter-fullscreen-blue;
+      &::before {
+        content: var(--icon-h5ptheme-enter-fullscreen);
+        font-family: var(--font-h5ptheme);
+      }
 
       &.h5p-ar-scavenger-button-active {
-        background-image: main.$icon-button-exit-fullscreen-blue;
-        background-color: initial;
+        background-color: var(--h5p-theme-ui-base);
+        color: var(--h5p-theme-main-cta-base);
+
+        &::before {
+          content: var(--icon-h5ptheme-exit-fullscreen);
+        }
 
         &:hover {
-          background-color: main.$color-primary-5;
+          background-color: var(--h5p-theme-contrast-cta-light);
+        }
+
+        &:active {
+          background-color: color-mix(in srgb, var(--h5p-theme-contrast-cta-light), transparent 40%);
         }
       }
     }
 
     &.h5p-ar-scavenger-button-switch-view {
-      background-image: main.$icon-button-task-blue;
-
-      &.h5p-ar-scavenger-button-active {
-        background-image: main.$icon-button-camera-white;
+      &::before {
+        content: var(--icon-fontawesome-list-check);
+        font-family: var(--font-fontawesome);
       }
 
+      &.h5p-ar-scavenger-button-active,
       &.h5p-ar-scavenger-button-disabled {
-        background-image: main.$icon-button-camera-grey;
+        &::before {
+          content: var(--icon-fontawesome-video);
+        }
       }
     }
 
     &.h5p-ar-scavenger-button-quit {
-      background-image: main.$icon-button-quit-blue;
-
-      &.h5p-ar-scavenger-button-active {
-        background-image: main.$icon-button-quit-white;
-      }
-
-      &.h5p-ar-scavenger-button-disabled {
-        background-image: main.$icon-button-quit-grey;
+      &::before {
+        content: var(--icon-fontawesome-flag-checkered);
+        font-family: var(--font-fontawesome);
       }
     }
   }

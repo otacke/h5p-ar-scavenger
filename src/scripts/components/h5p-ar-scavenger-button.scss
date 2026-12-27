@@ -1,44 +1,70 @@
-@use "@styles/main";
-
 .h5p-ar-scavenger-button {
+  --title-bar-button-size: max(24px, var(--h5p-theme-spacing-xl)); // At least 24px, WCAG SC 2.5.8
+  --title-bar-button-icon-size: var(--h5p-theme-font-size-xl);
+
   align-items: center;
-  background-color: main.$color-text-light;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: main.$titlebarButtonBackgroundSize main.$titlebarButtonBackgroundSize;
-  border: 2px solid main.$color-text-light; /* Same px value as used by Joubel in Interactive Book */
-  border-radius: 3px; /* Same px value as used by Joubel in Interactive Book */
+  background-color: var(--h5p-theme-ui-base);
+  border: 2px solid var(--h5p-theme-ui-base); /* Same px value as used by Joubel in Interactive Book */
+  border-radius: var(--h5p-theme-border-radius-medium);
+  color: var(--h5p-theme-main-cta-base);
   display: flex;
   flex-shrink: 0;
-  font-size: 1em;
-  height: main.$titlebarButtonSize;
+  font-size: var(--h5p-theme-font-size-m);
+  height: var(--title-bar-button-size);
+  justify-content: center;
   padding: 0;
-  width: main.$titlebarButtonSize;
+  width: var(--title-bar-button-size);
+
+  &::before {
+    font-size: var(--title-bar-button-icon-size);
+    font-weight: normal;
+    line-height: 1;
+  }
+
+  /* Same as for H5P.Components.Button */
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px ridge var(--h5p-theme-contrast-cta-white);
+    outline-offset: 2px;
+    z-index: 1; /* Keep neighboring button from covering the outline */
+  }
+
+  /* Icon only, focus outline should keep its color */
+  &.h5p-ar-scavenger-button-disabled::before {
+    filter: grayscale(100%);
+  }
 
   &:not(.h5p-ar-scavenger-button-disabled) {
     &:hover {
-      background-color: main.$color-primary-5;
+      background-color: var(--h5p-theme-contrast-cta-light);
       cursor: pointer;
     }
 
     &:active {
-      background-color: main.$color-primary-10;
+      background-color: color-mix(in srgb, var(--h5p-theme-contrast-cta-light), transparent 40%);
     }
 
     &.h5p-ar-scavenger-button-active {
-      background-color: main.$color-primary;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: main.$titlebarButtonBackgroundSize main.$titlebarButtonBackgroundSize;
-      opacity: 20;
+      background-color: var(--h5p-theme-main-cta-base);
+      color: var(--h5p-theme-contrast-cta);
 
       &:hover {
-        background-color: main.$color-primary-90;
-        cursor: pointer;
+        background-color: var(--h5p-theme-main-cta-light);
       }
 
       &:active {
-        background-color: main.$color-primary-95;
+        background-color: var(--h5p-theme-main-cta-dark);
+      }
+    }
+  }
+
+  /* Buttons are disabled by class only, so browsers do not gray them out here */
+  @media (forced-colors: active) {
+    &.h5p-ar-scavenger-button-disabled {
+      color: GrayText;
+
+      &::before {
+        filter: none;
       }
     }
   }
