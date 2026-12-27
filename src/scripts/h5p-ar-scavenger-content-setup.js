@@ -106,7 +106,7 @@ export default class ContentSetup {
 
     // If action is opened and display is too narrow, undisplay subject
     subjectContainer.addEventListener('transitionend', () => {
-      if (!isCameraMode) {
+      if (!this.isCameraMode) {
         if (subjectContainer.offsetWidth === 0) {
           subjectContainer.classList.add('h5p-ar-scavenger-display-none');
         }
