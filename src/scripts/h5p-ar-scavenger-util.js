@@ -8,6 +8,10 @@ class Util {
     for (let i = 1; i < arguments.length; i++) {
       for (let key in arguments[i]) {
         if (Object.prototype.hasOwnProperty.call(arguments[i], key)) {
+          if (key === '__proto__' || key === 'constructor') {
+            continue; // Prevent prototype pollution
+          }
+
           if (
             typeof arguments[0][key] === 'object' &&
             typeof arguments[i][key] === 'object'
